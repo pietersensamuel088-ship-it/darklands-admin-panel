@@ -3,6 +3,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 import { bridgeFetch } from "@/lib/bridge";
 import { appendAuditLog } from "@/lib/audit";
+import { checkRateLimit } from "@/lib/rateLimit";
 import { SidebarTab, StaffRank } from "@/lib/rbac";
 
 export async function POST(req: NextRequest) {
@@ -14,6 +15,11 @@ export async function POST(req: NextRequest) {
 
   if (!session || !session.allowedTabs || session.allowedTabs.length === 0) {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  }
+
+  const actor = session.user?.name ?? "Unknown";
+  if (!checkRateLimit(actor, 15, 60_000)) {
+    return NextResponse.json({ error: "Rate limit exceeded. Slow down." }, { status: 429 });
   }
 
   const body = (await req.json()) as {

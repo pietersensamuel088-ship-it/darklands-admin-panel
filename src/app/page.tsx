@@ -132,15 +132,15 @@ export default function AdminPanelPage() {
   if (error === "UNAUTH") {
     return (
       <div className="min-h-screen bg-[#09090d] text-zinc-100 flex flex-col justify-between relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_75%_35%,rgba(249,115,22,0.14),transparent_48%),radial-gradient(circle_at_20%_80%,rgba(234,88,12,0.08),transparent_45%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_75%_35%,rgba(234,179,8,0.14),transparent_48%),radial-gradient(circle_at_20%_80%,rgba(250,204,21,0.07),transparent_45%)]" />
         <header className="relative z-10 flex items-center justify-between px-8 py-5 border-b border-white/5">
           <div className="flex items-center gap-2 font-black tracking-wider text-lg">
             <span className="text-white">DARKLANDS</span>
-            <span className="text-orange-500">SMP</span>
+            <span className="text-yellow-400">SMP</span>
           </div>
           <button
             onClick={() => signIn("discord")}
-            className="px-4 py-2 rounded-lg bg-gradient-to-r from-orange-600 to-amber-500 hover:from-orange-500 hover:to-amber-400 text-zinc-950 font-bold text-xs uppercase tracking-wider cursor-pointer transition"
+            className="px-4 py-2 rounded-lg bg-gradient-to-r from-yellow-500 to-amber-400 hover:from-orange-500 hover:to-amber-400 text-zinc-950 font-bold text-xs uppercase tracking-wider cursor-pointer transition"
           >
             Staff Login
           </button>
@@ -148,13 +148,13 @@ export default function AdminPanelPage() {
 
         <main className="relative z-10 max-w-6xl w-full mx-auto px-8 py-12 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div className="space-y-6">
-            <div className="text-xs font-bold tracking-[0.2em] text-orange-500 uppercase">
+            <div className="text-xs font-bold tracking-[0.2em] text-yellow-400 uppercase">
               DarkLands Staff Command
             </div>
             <h1 className="text-5xl sm:text-6xl font-black tracking-tight leading-[0.95] uppercase">
               <span className="block text-white">Monitor.</span>
               <span className="block text-white">Manage.</span>
-              <span className="block bg-gradient-to-r from-orange-500 to-amber-400 bg-clip-text text-transparent">
+              <span className="block bg-gradient-to-r from-yellow-400 to-amber-300 bg-clip-text text-transparent">
                 Control The Grid.
               </span>
             </h1>
@@ -164,7 +164,7 @@ export default function AdminPanelPage() {
             </p>
             <div className="flex flex-wrap gap-2.5 pt-2">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-semibold tracking-wider text-zinc-300">
-                <Radio className="w-3 h-3 text-orange-400" /> LIVE TELEMETRY
+                <Radio className="w-3 h-3 text-yellow-400" /> LIVE TELEMETRY
               </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-semibold tracking-wider text-zinc-300">
                 <Zap className="w-3 h-3 text-amber-400" /> INSTANT DISPATCH
@@ -180,7 +180,7 @@ export default function AdminPanelPage() {
               <span className="text-xs font-bold tracking-widest text-zinc-400 uppercase">
                 Staff Authentication
               </span>
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-orange-500/15 text-orange-400 border border-orange-500/30">
+              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-yellow-500/15 text-yellow-400 border border-yellow-500/30">
                 DISCORD OAUTH2
               </span>
             </div>
@@ -190,7 +190,7 @@ export default function AdminPanelPage() {
             </p>
             <button
               onClick={() => signIn("discord")}
-              className="inline-flex items-center justify-center gap-2 w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-orange-600 to-amber-500 hover:from-orange-500 hover:to-amber-400 text-zinc-950 font-bold text-sm uppercase tracking-wider transition cursor-pointer shadow-lg shadow-orange-600/20"
+              className="inline-flex items-center justify-center gap-2 w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-yellow-500 to-amber-400 hover:from-orange-500 hover:to-amber-400 text-zinc-950 font-bold text-sm uppercase tracking-wider transition cursor-pointer shadow-lg shadow-yellow-500/20"
             >
               <LogIn className="w-4 h-4" /> Sign in with Discord →
             </button>
@@ -238,15 +238,15 @@ export default function AdminPanelPage() {
 
   return (
     <div className="min-h-screen bg-[#09090d] text-zinc-100 flex relative">
-      <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_85%_20%,rgba(249,115,22,0.09),transparent_45%)]" />
+      <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_85%_20%,rgba(234,179,8,0.08),transparent_45%)]" />
 
       <aside className="relative z-10 w-64 bg-[#0d0e14] border-r border-white/5 p-4 flex flex-col justify-between">
         <div className="space-y-6">
           <div className="px-2 pt-1">
             <div className="flex items-center gap-2 font-black tracking-wider text-base">
-              <span className="w-2.5 h-2.5 rounded-sm bg-gradient-to-br from-orange-500 to-amber-400" />
+              <span className="w-2.5 h-2.5 rounded-sm bg-gradient-to-br from-yellow-400 to-amber-300" />
               <span className="text-white">DARKLANDS</span>
-              <span className="text-orange-500">SMP</span>
+              <span className="text-yellow-400">SMP</span>
             </div>
             <div className="text-[11px] text-zinc-500 mt-0.5 uppercase tracking-widest">
               Staff Command
@@ -268,7 +268,7 @@ export default function AdminPanelPage() {
                       onClick={() => setTab(n.id)}
                       className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition cursor-pointer ${
                         tab === n.id
-                          ? "bg-orange-500/15 text-orange-400 border border-orange-500/35 shadow-sm"
+                          ? "bg-yellow-500/15 text-yellow-400 border border-yellow-500/35 shadow-sm"
                           : "text-zinc-400 hover:bg-white/5 hover:text-zinc-100"
                       }`}
                     >
@@ -288,7 +288,7 @@ export default function AdminPanelPage() {
               <span className="w-2 h-2 rounded-full bg-emerald-400" />
               {data.user}
             </div>
-            <div className="text-[11px] text-orange-400 font-bold tracking-wider uppercase pl-4">
+            <div className="text-[11px] text-yellow-400 font-bold tracking-wider uppercase pl-4">
               {data.rank}
             </div>
           </div>
@@ -301,10 +301,10 @@ export default function AdminPanelPage() {
         </div>
       </aside>
 
-      <main className="relative z-10 flex-1 p-7 space-y-6 overflow-y-auto">
+      <main className="relative z-10 flex-1 p-7 space-y-6 overflow-y-auto animate-panel-in">
         <div className="flex items-center justify-between border-b border-white/5 pb-4">
           <div>
-            <div className="text-[11px] font-bold tracking-widest text-orange-500 uppercase">
+            <div className="text-[11px] font-bold tracking-widest text-yellow-400 uppercase">
               Staff System
             </div>
             <h2 className="text-2xl font-black tracking-tight uppercase">
@@ -317,7 +317,7 @@ export default function AdminPanelPage() {
               onClick={loadData}
               className="inline-flex items-center gap-1.5 text-xs bg-[#14161f] hover:bg-white/10 border border-white/10 px-3.5 py-2 rounded-lg cursor-pointer"
             >
-              <RefreshCw className="w-3.5 h-3.5 text-orange-400" /> Refresh
+              <RefreshCw className="w-3.5 h-3.5 text-yellow-400" /> Refresh
             </button>
           </div>
         </div>
@@ -325,7 +325,7 @@ export default function AdminPanelPage() {
         {tab === "overview" && (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="bg-[#111218] border border-white/10 rounded-xl p-5">
-              <div className="text-3xl font-black text-orange-400">
+              <div className="text-3xl font-black text-yellow-400">
                 {data.health.online} <span className="text-sm text-zinc-500 font-normal">/ {data.health.maxPlayers}</span>
               </div>
               <div className="text-[11px] font-bold tracking-widest text-zinc-400 uppercase mt-1">
@@ -367,9 +367,9 @@ export default function AdminPanelPage() {
                   <tr
                     key={p.uuid}
                     onClick={() => setSelectedPlayer(p)}
-                    className="hover:bg-orange-500/5 cursor-pointer transition"
+                    className="hover:bg-yellow-500/5 cursor-pointer transition"
                   >
-                    <td className="px-4 py-3 font-semibold text-orange-300">{p.name}</td>
+                    <td className="px-4 py-3 font-semibold text-yellow-300">{p.name}</td>
                     <td className="px-4 py-3">{p.level}</td>
                     <td className="px-4 py-3 text-emerald-400">${p.money.toLocaleString()}</td>
                     <td className="px-4 py-3 text-amber-400">{p.dirtyCash} DC</td>
@@ -398,7 +398,7 @@ export default function AdminPanelPage() {
                 {data.printers.map((pr) => (
                   <tr key={pr.id} className="hover:bg-white/[0.02]">
                     <td className="px-4 py-3 font-medium">{pr.ownerName}</td>
-                    <td className="px-4 py-3 uppercase text-orange-400 font-semibold">{pr.tier}</td>
+                    <td className="px-4 py-3 uppercase text-yellow-400 font-semibold">{pr.tier}</td>
                     <td className="px-4 py-3 font-mono text-xs text-zinc-300">
                       {pr.world} ({pr.x}, {pr.y}, {pr.z})
                     </td>
@@ -413,7 +413,7 @@ export default function AdminPanelPage() {
 
         {tab === "give_items" && (
           <div className="max-w-lg bg-[#111218] border border-white/10 rounded-xl p-6 space-y-4">
-            <h3 className="font-bold uppercase tracking-wide text-sm text-orange-400">
+            <h3 className="font-bold uppercase tracking-wide text-sm text-yellow-400">
               Dynamic Item Giver (Synced with DarkRP-Core)
             </h3>
             <div>
@@ -456,7 +456,7 @@ export default function AdminPanelPage() {
                   payload: { type: "give_item", player: givePlayer, itemId: giveItemId, amount: giveAmount },
                 })
               }
-              className="w-full py-2.5 bg-gradient-to-r from-orange-600 to-amber-500 hover:from-orange-500 hover:to-amber-400 text-zinc-950 font-bold rounded-lg text-sm uppercase tracking-wider cursor-pointer"
+              className="w-full py-2.5 bg-gradient-to-r from-yellow-500 to-amber-400 hover:from-orange-500 hover:to-amber-400 text-zinc-950 font-bold rounded-lg text-sm uppercase tracking-wider cursor-pointer"
             >
               Give Item
             </button>
@@ -465,7 +465,7 @@ export default function AdminPanelPage() {
 
         {tab === "console" && (
           <div className="max-w-xl bg-[#111218] border border-white/10 rounded-xl p-6 space-y-4">
-            <h3 className="font-bold uppercase tracking-wide text-sm text-orange-400">
+            <h3 className="font-bold uppercase tracking-wide text-sm text-yellow-400">
               Execute Console Command
             </h3>
             <input
@@ -505,7 +505,7 @@ export default function AdminPanelPage() {
                   <tr key={a.id}>
                     <td className="px-4 py-2 text-xs text-zinc-400">{a.timestamp}</td>
                     <td className="px-4 py-2 font-medium">{a.adminName} ({a.adminRank})</td>
-                    <td className="px-4 py-2 text-orange-400">{a.action}</td>
+                    <td className="px-4 py-2 text-yellow-400">{a.action}</td>
                     <td className="px-4 py-2">{a.target}</td>
                     <td className="px-4 py-2 font-mono text-xs">{a.details}</td>
                   </tr>
@@ -520,7 +520,7 @@ export default function AdminPanelPage() {
         <div className="fixed inset-0 bg-black/70 flex justify-end z-40">
           <div className="w-full max-w-md bg-[#111218] border-l border-white/10 p-6 space-y-5">
             <div className="flex items-center justify-between">
-              <h3 className="text-lg font-black text-orange-400 uppercase">{selectedPlayer.name}</h3>
+              <h3 className="text-lg font-black text-yellow-400 uppercase">{selectedPlayer.name}</h3>
               <button onClick={() => setSelectedPlayer(null)} className="cursor-pointer">
                 <X className="w-5 h-5 text-zinc-400" />
               </button>
@@ -552,7 +552,7 @@ export default function AdminPanelPage() {
                       payload: { type: "give_dirty_cash", player: selectedPlayer.name, amount: 10 },
                     })
                   }
-                  className="w-full py-2.5 bg-gradient-to-r from-orange-600 to-amber-500 hover:from-orange-500 hover:to-amber-400 text-zinc-950 font-bold rounded-lg text-sm cursor-pointer"
+                  className="w-full py-2.5 bg-gradient-to-r from-yellow-500 to-amber-400 hover:from-orange-500 hover:to-amber-400 text-zinc-950 font-bold rounded-lg text-sm cursor-pointer"
                 >
                   Give 10 Dirty Cash
                 </button>
@@ -564,8 +564,8 @@ export default function AdminPanelPage() {
 
       {confirmAction && (
         <div className="fixed inset-0 bg-black/75 flex items-center justify-center z-50 p-4">
-          <div className="bg-[#111218] border border-orange-500/30 rounded-xl p-6 max-w-sm w-full space-y-4">
-            <h4 className="font-bold text-base text-orange-400 uppercase">Confirm Admin Action</h4>
+          <div className="bg-[#111218] border border-yellow-500/30 rounded-xl p-6 max-w-sm w-full space-y-4">
+            <h4 className="font-bold text-base text-yellow-400 uppercase">Confirm Admin Action</h4>
             <p className="text-sm text-zinc-300">{confirmAction.title}</p>
             <div className="flex justify-end gap-2">
               <button
@@ -576,7 +576,7 @@ export default function AdminPanelPage() {
               </button>
               <button
                 onClick={executeConfirmedAction}
-                className="px-4 py-2 text-sm bg-gradient-to-r from-orange-600 to-amber-500 text-zinc-950 font-bold rounded-lg cursor-pointer"
+                className="px-4 py-2 text-sm bg-gradient-to-r from-yellow-500 to-amber-400 text-zinc-950 font-bold rounded-lg cursor-pointer"
               >
                 Confirm
               </button>

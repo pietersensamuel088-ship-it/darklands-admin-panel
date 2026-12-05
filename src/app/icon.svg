@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#09090d"/>
+  <!-- Crown -->
+  <polygon points="18,20 22,10 32,16 42,10 46,20" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+  <circle cx="32" cy="14" r="2.5" fill="#38bdf8"/>
+  <!-- Blocky Gold D -->
+  <path d="M18 23 H36 C43 23 47 27 47 34 V40 C47 47 43 51 36 51 H18 Z M26 30 V44 H35 C38 44 39 42 39 39 V35 C39 32 38 30 35 30 Z" fill="#eab308" stroke="#fde047" stroke-width="1.5"/>
+</svg>
