@@ -23,11 +23,29 @@ type Tab = "overview" | "players" | "printers" | "give_items" | "console" | "aud
 interface PlayerInfo {
   uuid: string;
   name: string;
+  online?: boolean;
   level: number;
   money: number;
   dirtyCash: number;
   printers: number;
   moneyPerMin: number;
+  firstPlayed?: number;
+  lastSeen?: number;
+}
+
+interface PlayerCardDetail {
+  uuid: string;
+  name: string;
+  online: boolean;
+  level: number;
+  money: number;
+  dirtyCash: number;
+  firstPlayed: number;
+  lastSeen: number;
+  lastLocation: { world: string; x: number; y: number; z: number } | null;
+  homes: { name: string; world: string; x: number; y: number; z: number }[];
+  discordLinked: boolean;
+  discordId: string;
 }
 
 interface PrinterInfo {
@@ -75,6 +93,8 @@ export default function AdminPanelPage() {
   const [error, setError] = useState<string | null>(null);
   const [tab, setTab] = useState<Tab>("overview");
   const [selectedPlayer, setSelectedPlayer] = useState<PlayerInfo | null>(null);
+  const [playerCard, setPlayerCard] = useState<PlayerCardDetail | null>(null);
+  const [playerSearch, setPlayerSearch] = useState("");
 
   const [givePlayer, setGivePlayer] = useState("");
   const [giveItemId, setGiveItemId] = useState("printer:stone");
@@ -115,6 +135,19 @@ export default function AdminPanelPage() {
     return () => clearInterval(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  const openPlayerCard = async (p: PlayerInfo) => {
+    setSelectedPlayer(p);
+    setPlayerCard(null);
+    try {
+      const res = await fetch(`/api/panel/player?uuid=${encodeURIComponent(p.uuid)}`, { cache: "no-store" });
+      if (res.ok) {
+        setPlayerCard((await res.json()) as PlayerCardDetail);
+      }
+    } catch {
+      // ignore
+    }
+  };
 
   const executeConfirmedAction = async () => {
     if (!confirmAction) return;
@@ -350,35 +383,56 @@ export default function AdminPanelPage() {
         )}
 
         {tab === "players" && (
-          <div className="bg-[#111218] border border-white/10 rounded-xl overflow-hidden">
-            <table className="w-full text-sm text-left">
-              <thead className="bg-white/[0.03] text-zinc-400 text-[11px] uppercase tracking-wider">
-                <tr>
-                  <th className="px-4 py-3">Player</th>
-                  <th className="px-4 py-3">Level</th>
-                  <th className="px-4 py-3">Cash ($)</th>
-                  <th className="px-4 py-3">Dirty Cash</th>
-                  <th className="px-4 py-3">Printers</th>
-                  <th className="px-4 py-3">$/min</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-white/5">
-                {data.players.map((p) => (
-                  <tr
-                    key={p.uuid}
-                    onClick={() => setSelectedPlayer(p)}
-                    className="hover:bg-yellow-500/5 cursor-pointer transition"
-                  >
-                    <td className="px-4 py-3 font-semibold text-yellow-300">{p.name}</td>
-                    <td className="px-4 py-3">{p.level}</td>
-                    <td className="px-4 py-3 text-emerald-400">${p.money.toLocaleString()}</td>
-                    <td className="px-4 py-3 text-amber-400">{p.dirtyCash} DC</td>
-                    <td className="px-4 py-3">{p.printers}</td>
-                    <td className="px-4 py-3">${p.moneyPerMin.toFixed(0)}/m</td>
+          <div className="space-y-4">
+            <input
+              value={playerSearch}
+              onChange={(e) => setPlayerSearch(e.target.value)}
+              placeholder="Search all players by name or UUID..."
+              className="w-full max-w-md bg-[#111218] border border-white/10 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-yellow-500/50"
+            />
+            <div className="bg-[#111218] border border-white/10 rounded-xl overflow-hidden">
+              <table className="w-full text-sm text-left">
+                <thead className="bg-white/[0.03] text-zinc-400 text-[11px] uppercase tracking-wider">
+                  <tr>
+                    <th className="px-4 py-3">Player</th>
+                    <th className="px-4 py-3">Status</th>
+                    <th className="px-4 py-3">Level</th>
+                    <th className="px-4 py-3">Cash ($)</th>
+                    <th className="px-4 py-3">Dirty Cash</th>
+                    <th className="px-4 py-3">Printers</th>
+                    <th className="px-4 py-3">$/min</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody className="divide-y divide-white/5">
+                  {data.players
+                    .filter(
+                      (p) =>
+                        p.name.toLowerCase().includes(playerSearch.toLowerCase()) ||
+                        p.uuid.toLowerCase().includes(playerSearch.toLowerCase())
+                    )
+                    .map((p) => (
+                      <tr
+                        key={p.uuid}
+                        onClick={() => openPlayerCard(p)}
+                        className="hover:bg-yellow-500/5 cursor-pointer transition"
+                      >
+                        <td className="px-4 py-3 font-semibold text-yellow-300">{p.name}</td>
+                        <td className="px-4 py-3">
+                          <span className={`inline-flex items-center gap-1.5 text-xs ${p.online ? "text-emerald-400" : "text-zinc-500"}`}>
+                            <span className={`w-2 h-2 rounded-full ${p.online ? "bg-emerald-400" : "bg-zinc-600"}`} />
+                            {p.online ? "Online" : "Offline"}
+                          </span>
+                        </td>
+                        <td className="px-4 py-3">{p.level}</td>
+                        <td className="px-4 py-3 text-emerald-400">${p.money.toLocaleString()}</td>
+                        <td className="px-4 py-3 text-amber-400">{p.dirtyCash} DC</td>
+                        <td className="px-4 py-3">{p.printers}</td>
+                        <td className="px-4 py-3">${p.moneyPerMin.toFixed(0)}/m</td>
+                      </tr>
+                    ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         )}
 
@@ -517,20 +571,64 @@ export default function AdminPanelPage() {
       </main>
 
       {selectedPlayer && (
-        <div className="fixed inset-0 bg-black/70 flex justify-end z-40">
-          <div className="w-full max-w-md bg-[#111218] border-l border-white/10 p-6 space-y-5">
+        <div className="fixed inset-0 bg-black/75 flex justify-end z-40">
+          <div className="w-full max-w-lg bg-[#111218] border-l border-white/10 p-6 space-y-5 overflow-y-auto animate-panel-in">
             <div className="flex items-center justify-between">
-              <h3 className="text-lg font-black text-yellow-400 uppercase">{selectedPlayer.name}</h3>
+              <div>
+                <h3 className="text-xl font-black text-yellow-400 uppercase">{selectedPlayer.name}</h3>
+                <div className="text-[11px] font-mono text-zinc-500">{selectedPlayer.uuid}</div>
+              </div>
               <button onClick={() => setSelectedPlayer(null)} className="cursor-pointer">
                 <X className="w-5 h-5 text-zinc-400" />
               </button>
             </div>
-            <div className="grid grid-cols-2 gap-3 text-sm">
-              <div className="bg-[#09090d] border border-white/5 p-3 rounded-lg">Level: {selectedPlayer.level}</div>
-              <div className="bg-[#09090d] border border-white/5 p-3 rounded-lg">$/min: ${selectedPlayer.moneyPerMin.toFixed(0)}</div>
-              <div className="bg-[#09090d] border border-white/5 p-3 rounded-lg">Cash: ${selectedPlayer.money.toLocaleString()}</div>
-              <div className="bg-[#09090d] border border-white/5 p-3 rounded-lg">Dirty Cash: {selectedPlayer.dirtyCash}</div>
+
+            <div className="flex flex-wrap gap-2">
+              <span className={`px-2.5 py-1 rounded-full text-[11px] font-bold ${selectedPlayer.online ? "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30" : "bg-zinc-800 text-zinc-400"}`}>
+                {selectedPlayer.online ? "ONLINE" : "OFFLINE"}
+              </span>
+              {playerCard && (
+                <span className={`px-2.5 py-1 rounded-full text-[11px] font-bold ${playerCard.discordLinked ? "bg-indigo-500/15 text-indigo-400 border border-indigo-500/30" : "bg-red-500/15 text-red-400 border border-red-500/30"}`}>
+                  {playerCard.discordLinked ? `DISCORD LINKED (${playerCard.discordId})` : "NOT LINKED"}
+                </span>
+              )}
             </div>
+
+            <div className="grid grid-cols-2 gap-3 text-sm">
+              <div className="bg-[#09090d] border border-white/5 p-3 rounded-lg">Level: <span className="font-bold text-yellow-300">{selectedPlayer.level}</span></div>
+              <div className="bg-[#09090d] border border-white/5 p-3 rounded-lg">$/min: <span className="font-bold text-emerald-400">${selectedPlayer.moneyPerMin.toFixed(0)}</span></div>
+              <div className="bg-[#09090d] border border-white/5 p-3 rounded-lg">Cash: <span className="font-bold text-emerald-400">${selectedPlayer.money.toLocaleString()}</span></div>
+              <div className="bg-[#09090d] border border-white/5 p-3 rounded-lg">Dirty Cash: <span className="font-bold text-amber-400">{selectedPlayer.dirtyCash}</span></div>
+            </div>
+
+            {playerCard && (
+              <div className="space-y-3 text-xs">
+                <div className="bg-[#09090d] border border-white/5 p-3 rounded-lg space-y-1">
+                  <div className="text-zinc-400">First Join: <span className="text-zinc-200">{playerCard.firstPlayed ? new Date(playerCard.firstPlayed).toLocaleString() : "Unknown"}</span></div>
+                  <div className="text-zinc-400">Last Seen: <span className="text-zinc-200">{playerCard.lastSeen ? new Date(playerCard.lastSeen).toLocaleString() : "Online Now"}</span></div>
+                  <div className="text-zinc-400">
+                    Position:{" "}
+                    <span className="font-mono text-zinc-200">
+                      {playerCard.lastLocation ? `${playerCard.lastLocation.world} (${playerCard.lastLocation.x}, ${playerCard.lastLocation.y}, ${playerCard.lastLocation.z})` : "Unknown"}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="bg-[#09090d] border border-white/5 p-3 rounded-lg space-y-1.5">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Homes ({playerCard.homes.length})</div>
+                  {playerCard.homes.length === 0 ? (
+                    <div className="text-zinc-500">No homes set</div>
+                  ) : (
+                    playerCard.homes.map((h) => (
+                      <div key={h.name} className="flex justify-between font-mono text-zinc-300">
+                        <span className="text-yellow-400">{h.name}</span>
+                        <span>{h.world} ({h.x}, {h.y}, {h.z})</span>
+                      </div>
+                    ))
+                  )}
+                </div>
+              </div>
+            )}
             {data.allowedTabs.includes("give_items") && (
               <div className="space-y-2 pt-2 border-t border-white/10">
                 <div className="text-[11px] text-zinc-400 uppercase tracking-wider font-bold">Quick Actions</div>
