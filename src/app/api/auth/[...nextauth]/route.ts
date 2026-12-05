@@ -19,6 +19,10 @@ async function fetchDiscordRoles(discordId: string): Promise<string[]> {
 }
 
 export const authOptions: NextAuthOptions = {
+  pages: {
+    signIn: "/",
+    error: "/auth/error",
+  },
   providers: [
     DiscordProvider({
       clientId: process.env.DISCORD_CLIENT_ID ?? "",
