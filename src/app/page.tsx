@@ -40,6 +40,7 @@ interface PlayerCardDetail {
   level: number;
   money: number;
   dirtyCash: number;
+  ironShards: number;
   firstPlayed: number;
   lastSeen: number;
   lastLocation: { world: string; x: number; y: number; z: number } | null;
@@ -270,89 +271,70 @@ export default function AdminPanelPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#09090d] text-zinc-100 flex relative">
-      <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_85%_20%,rgba(234,179,8,0.08),transparent_45%)]" />
-
-      <aside className="relative z-10 w-64 bg-[#0d0e14] border-r border-white/5 p-4 flex flex-col justify-between">
-        <div className="space-y-6">
-          <div className="px-2 pt-1">
-            <div className="flex items-center gap-2 font-black tracking-wider text-base">
-              <span className="w-2.5 h-2.5 rounded-sm bg-gradient-to-br from-yellow-400 to-amber-300" />
-              <span className="text-white">DARKLANDS</span>
-              <span className="text-yellow-400">SMP</span>
-            </div>
-            <div className="text-[11px] text-zinc-500 mt-0.5 uppercase tracking-widest">
-              Staff Command
-            </div>
+    <div className="min-h-screen bg-[#0c0e14] text-zinc-100 flex flex-col">
+      <header className="h-14 border-b border-white/10 bg-[#10131b] px-6 flex items-center justify-between sticky top-0 z-30">
+        <div className="flex items-center gap-6">
+          <div className="flex items-center gap-2 font-semibold text-sm tracking-tight">
+            <span className="w-2.5 h-2.5 rounded-sm bg-yellow-400" />
+            <span>DarkLands Hub</span>
           </div>
-
-          <div className="space-y-5">
-            {groups.map((g) => {
-              const visible = g.items.filter((i) => data.allowedTabs.includes(i.id));
-              if (visible.length === 0) return null;
-              return (
-                <div key={g.title} className="space-y-1">
-                  <div className="px-3 text-[10px] font-bold tracking-widest text-zinc-500 uppercase">
-                    {g.title}
-                  </div>
-                  {visible.map((n) => (
-                    <button
-                      key={n.id}
-                      onClick={() => setTab(n.id)}
-                      className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition cursor-pointer ${
-                        tab === n.id
-                          ? "bg-yellow-500/15 text-yellow-400 border border-yellow-500/35 shadow-sm"
-                          : "text-zinc-400 hover:bg-white/5 hover:text-zinc-100"
-                      }`}
-                    >
-                      {n.icon}
-                      {n.label}
-                    </button>
-                  ))}
-                </div>
-              );
-            })}
-          </div>
+          <nav className="flex items-center gap-1">
+            {groups.flatMap((g) => g.items)
+              .filter((n) => data.allowedTabs.includes(n.id))
+              .map((n) => (
+                <button
+                  key={n.id}
+                  onClick={() => setTab(n.id)}
+                  className={`px-3 py-4 text-xs font-medium border-b-2 transition cursor-pointer ${
+                    tab === n.id
+                      ? "border-yellow-400 text-white"
+                      : "border-transparent text-zinc-400 hover:text-zinc-200"
+                  }`}
+                >
+                  {n.label}
+                </button>
+              ))}
+          </nav>
         </div>
 
-        <div className="border-t border-white/5 pt-4 space-y-3">
-          <div className="px-2">
-            <div className="flex items-center gap-2 text-xs font-semibold text-zinc-200">
-              <span className="w-2 h-2 rounded-full bg-emerald-400" />
-              {data.user}
-            </div>
-            <div className="text-[11px] text-yellow-400 font-bold tracking-wider uppercase pl-4">
-              {data.rank}
-            </div>
+        <div className="flex items-center gap-4">
+          <span className="inline-flex items-center gap-1.5 text-xs text-emerald-400 font-medium">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+            {data.health.online} online
+          </span>
+          <button
+            onClick={loadData}
+            className="p-1.5 rounded-md border border-white/10 bg-white/5 hover:bg-white/10 text-zinc-300 cursor-pointer"
+            title="Refresh"
+          >
+            <RefreshCw className="w-3.5 h-3.5" />
+          </button>
+          <div className="flex items-center gap-2 text-xs text-zinc-300">
+            <span className="w-7 h-7 rounded-full bg-yellow-500/20 border border-yellow-500/40 text-yellow-300 font-bold flex items-center justify-center uppercase">
+              {data.user.slice(0, 2)}
+            </span>
+            <span className="hidden sm:inline">{data.user}</span>
           </div>
           <button
             onClick={() => signOut()}
-            className="flex items-center gap-2 text-xs text-zinc-400 hover:text-zinc-200 px-2 py-1.5 cursor-pointer"
+            className="text-xs text-zinc-400 hover:text-zinc-200 cursor-pointer"
           >
-            <LogOut className="w-4 h-4" /> Sign out
+            <LogOut className="w-4 h-4" />
           </button>
         </div>
-      </aside>
+      </header>
 
-      <main className="relative z-10 flex-1 p-7 space-y-6 overflow-y-auto animate-panel-in">
-        <div className="flex items-center justify-between border-b border-white/5 pb-4">
+      <main className="max-w-7xl w-full mx-auto px-6 py-6 space-y-6 animate-panel-in">
+        <div className="flex items-center justify-between">
           <div>
-            <div className="text-[11px] font-bold tracking-widest text-yellow-400 uppercase">
-              Staff System
-            </div>
-            <h2 className="text-2xl font-black tracking-tight uppercase">
-              {tab.replace("_", " ")}
+            <h2 className="text-lg font-semibold text-white capitalize">
+              {tab === "overview" ? `Good evening, ${data.user}` : tab.replace("_", " ")}
             </h2>
+            <p className="text-xs text-zinc-400">
+              {data.rank} • {data.health.activePrinters} active printers • ${totalMoneyPerMin.toLocaleString(undefined, { maximumFractionDigits: 0 })}/min
+            </p>
           </div>
-          <div className="flex items-center gap-3">
-            {statusMsg && <span className="text-xs text-emerald-400">{statusMsg}</span>}
-            <button
-              onClick={loadData}
-              className="inline-flex items-center gap-1.5 text-xs bg-[#14161f] hover:bg-white/10 border border-white/10 px-3.5 py-2 rounded-lg cursor-pointer"
-            >
-              <RefreshCw className="w-3.5 h-3.5 text-yellow-400" /> Refresh
-            </button>
-          </div>
+          {statusMsg && <span className="text-xs text-emerald-400">{statusMsg}</span>}
         </div>
 
         {tab === "overview" && (
@@ -599,6 +581,7 @@ export default function AdminPanelPage() {
               <div className="bg-[#09090d] border border-white/5 p-3 rounded-lg">$/min: <span className="font-bold text-emerald-400">${selectedPlayer.moneyPerMin.toFixed(0)}</span></div>
               <div className="bg-[#09090d] border border-white/5 p-3 rounded-lg">Cash: <span className="font-bold text-emerald-400">${selectedPlayer.money.toLocaleString()}</span></div>
               <div className="bg-[#09090d] border border-white/5 p-3 rounded-lg">Dirty Cash: <span className="font-bold text-amber-400">{selectedPlayer.dirtyCash}</span></div>
+              <div className="bg-[#09090d] border border-white/5 p-3 rounded-lg col-span-2">Iron Shards: <span className="font-bold text-cyan-400">{playerCard ? playerCard.ironShards : "..."}</span></div>
             </div>
 
             {playerCard && (
